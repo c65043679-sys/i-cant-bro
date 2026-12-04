@@ -1345,5 +1345,25 @@ export const GAMES: Game[] = [
     nativeHeight: 720,
     allow: "autoplay; fullscreen; gamepad; focus-without-user-activation *; keyboard-map *; clipboard-write",
     sandbox: "allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads"
+  },
+  {
+    id: "krillion-unlimited",
+    title: "Krillion Unlimited",
+    description: "Dive deep into endless rare-answer trivia! Across 7 timed prompts, think of valid yet obscure answers to sink past Reef and Twilight tiers down to the 1,000m Abyssal floor with zero daily limits.",
+    thumbnail: "/images/krillion.png",
+    color: "#0ea5e9",
+    category: "Puzzle",
+    iframe: "https://offbeatquiz.com/",
+    controls: "Type your rarest valid answer on your keyboard before the 25-second timer runs out and press Enter to submit. Supports solo endless dives or 1v1 depth races.",
+    rating: 4.9,
+    featured: true,
+    trending: true,
+    multiplayer: true,
+    players: "Solo / 1v1 Race",
+    aspectRatio: "video",
+    nativeWidth: 1280,
+    nativeHeight: 720,
+    allow: "autoplay; fullscreen; clipboard-read; clipboard-write; focus-without-user-activation *",
+    sandbox: "allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads"
   }
 ];
