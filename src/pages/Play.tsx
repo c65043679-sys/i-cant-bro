@@ -11,6 +11,7 @@ import { doc, setDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { GameCard } from '../components/GameCard';
 import { recordRecentlyPlayed } from '../utils/recentlyPlayed';
 import { useEasterEgg } from '../context/EasterEggContext';
+import { KrillionGame } from '../components/KrillionGame';
 
 export const Play: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -495,6 +496,19 @@ export const Play: React.FC = () => {
             <span className="hidden sm:inline pointer-events-none">Theater</span>
           </button>
 
+          {game.isBuiltIn && (
+            <button
+              type="button"
+              draggable={false}
+              onClick={toggleFullscreen}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all border cursor-pointer active:scale-95 select-none bg-white/5 border-white/10 text-slate-400 hover:bg-white/10 hover:text-white"
+              title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+            >
+              {isFullscreen ? <Minimize2 className="w-3.5 h-3.5 pointer-events-none" /> : <Maximize2 className="w-3.5 h-3.5 pointer-events-none" />}
+              <span className="hidden sm:inline pointer-events-none">{isFullscreen ? 'Exit Full' : 'Fullscreen'}</span>
+            </button>
+          )}
+
           <div className="flex items-center bg-white/5 border border-white/10 rounded-full px-2 py-0.5 text-xs font-bold text-slate-400 select-none">
             <ZoomIn className="w-3.5 h-3.5 mr-1 text-slate-500 shrink-0 pointer-events-none" />
             {[80, 90, 100, 110, 125].map((scale) => (
@@ -577,7 +591,11 @@ export const Play: React.FC = () => {
         <div className="flex-1 min-w-0 space-y-8">
           <div 
             ref={containerRef}
-            onClick={() => iframeRef.current?.focus()}
+            onClick={() => {
+              if (!game.isBuiltIn) {
+                iframeRef.current?.focus();
+              }
+            }}
             onMouseLeave={() => {
               if (document.pointerLockElement) {
                 try { document.exitPointerLock(); } catch (e) {}
@@ -589,13 +607,19 @@ export const Play: React.FC = () => {
                 } catch (e) {}
               }
             }}
-            className={`relative bg-black overflow-hidden group/player cursor-pointer transition-all duration-300 w-full ${
+            className={`relative bg-black overflow-hidden group/player transition-all duration-300 w-full ${
+              game.isBuiltIn ? '' : 'cursor-pointer'
+            } ${
               isFullscreen 
                 ? 'w-screen h-screen rounded-none border-none' 
                 : `rounded-3xl shadow-2xl shadow-[var(--accent)]/10 border border-white/10 ${
                     godModeAura ? 'ring-4 ring-amber-400/80 shadow-[0_0_60px_rgba(251,191,36,0.6)]' : ''
                   } ${
-                    isExpanded
+                    game.isBuiltIn
+                      ? isExpanded
+                        ? 'w-full min-h-[640px] h-[82vh] max-h-[92vh]'
+                        : 'max-w-5xl mx-auto min-h-[620px] h-[72vh]'
+                      : isExpanded
                       ? effectiveAspectRatio === 'portrait'
                         ? 'aspect-[3/4] max-w-2xl mx-auto h-[86vh] max-h-[92vh]'
                         : effectiveAspectRatio === 'square'
@@ -613,7 +637,9 @@ export const Play: React.FC = () => {
                   }`
             }`}
           >
-            {(() => {
+            {game.isBuiltIn && game.id === 'krillion-unlimited' ? (
+              <KrillionGame />
+            ) : (() => {
               const nativeW = game.nativeWidth || (isRuffleFlashGame ? 1000 : undefined);
               const nativeH = game.nativeHeight || (isRuffleFlashGame ? 800 : undefined);
               const hasNativeDimensions = !!(nativeW && nativeH);
@@ -670,7 +696,8 @@ export const Play: React.FC = () => {
               );
             })()}
             
-            {/* Player Container Overlay Controls - Auto-hides when moving mouse away */}
+            {/* Player Container Overlay Controls - Auto-hides when moving mouse away (for iframe games) */}
+            {!game.isBuiltIn && (
             <div 
               ref={fsProximityRef}
               className="absolute top-0 right-0 z-50 p-3 sm:p-4 flex items-start justify-end pointer-events-auto"
@@ -797,6 +824,19 @@ export const Play: React.FC = () => {
                 </button>
               </div>
             </div>
+            )}
+
+            {game.isBuiltIn && isFullscreen && (
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="absolute bottom-4 right-4 z-50 px-3.5 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-slate-200 hover:text-white text-xs font-semibold backdrop-blur-xl shadow-2xl flex items-center gap-2 cursor-pointer"
+                title="Exit Fullscreen"
+              >
+                <Minimize2 className="w-3.5 h-3.5" />
+                <span>Exit Fullscreen</span>
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">

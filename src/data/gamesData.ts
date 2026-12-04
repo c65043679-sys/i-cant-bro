@@ -1345,5 +1345,21 @@ export const GAMES: Game[] = [
     nativeHeight: 720,
     allow: "autoplay; fullscreen; gamepad; focus-without-user-activation *; keyboard-map *; clipboard-write",
     sandbox: "allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads"
+  },
+  {
+    id: "krillion-unlimited",
+    title: "Krillion Unlimited",
+    description: "100% built-in unblocked rare-answer trivia! Think of obscure valid answers to dive from the surface down to 1,000m Abyssal depth across 7 modes: Classic, Minecraft, Fortnite, Roblox, FNAF & Horror, Gaming Legends, and All-Mix.",
+    thumbnail: "/images/krillion.png",
+    color: "#0ea5e9",
+    category: "Puzzle",
+    iframe: "builtin://krillion-unlimited",
+    controls: "Type your rarest valid answer and press Enter to submit before the timer ends. Includes 7-Round Dive, Endless Abyss, Chill Practice, and 1v1 Local Duel modes.",
+    rating: 5.0,
+    featured: true,
+    trending: true,
+    multiplayer: true,
+    players: "Solo / 1v1 Duel",
+    isBuiltIn: true
   }
 ];

@@ -19,6 +19,7 @@ export interface Game {
   isBlocked?: boolean;
   multiplayer?: boolean;
   players?: string; // e.g. "2 Players", "1-2 Players", "Multiplayer"
+  isBuiltIn?: boolean;
 }
 
 export type Category = 'all' | 'Multiplayer' | 'Action' | 'Racing' | 'Arcade' | 'Puzzle' | 'Horror' | 'Sports' | 'Favorites' | 'Blocked' | 'Unblocked';
